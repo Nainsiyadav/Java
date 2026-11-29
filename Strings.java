@@ -52,27 +52,122 @@ public class Strings {
         System.out.println("s1 and a3 are not equals ");
     }*/
 
-    public static String getLargest(String fruits[]){
-         // compare
-        String largest = fruits[0];
-        for (int i = 0; i < fruits.length; i++) {
-            if(largest.compareTo(fruits[i]) < 0){
-              largest = fruits[i];
-            }
-        }
-        return largest;
-    }
-    public static void main(String a[]){
-        Scanner sc = new Scanner(System.in);
-        System.out.println("enter number of String : ");
-        int n = sc.nextInt();
-        String fruits[] = new String[n];
-        for (int i = 0; i < fruits.length; i++) {
-            System.out.print("enter "+i+1+" element : ");
-            fruits[i] = sc.next();
-        }
+//-----------------------------getLargest number-------------------------------------
+    // public static String getLargest(String fruits[]){
+    //      // compare
+    //     String largest = fruits[0];
+    //     for (int i = 0; i < fruits.length; i++) {
+    //         if(largest.compareTo(fruits[i]) < 0){
+    //           largest = fruits[i];
+    //         }
+    //     }
+    //     return largest;
+    // }
+    // public static void main(String a[]){
+    //     Scanner sc = new Scanner(System.in);
+    //     System.out.println("enter number of String : ");
+    //     int n = sc.nextInt();
+    //     String fruits[] = new String[n];
+    //     for (int i = 0; i < fruits.length; i++) {
+    //         System.out.print("enter "+i+1+" element : ");
+    //         fruits[i] = sc.next();
+    //     }
         
-       System.out.println(getLargest(fruits));
-    }
+    //    System.out.println(getLargest(fruits));
+    // }
 
+    
+//------------------------------------------Count Length Without length()----------------------------------
+// public  static void main(String args[]){
+//     String str= "Nainsi";
+//     int count =0;
+//     for (int i = 0; i < str.length(); i++) {
+//        count++; 
+//     }
+//     System.out.println(count);
+// }
+
+
+
+//------------------------------------Count number of vowels in string--------------------------
+
+// public static void main(String args[]){
+//     String name="Nainsi";
+//     int count=0;
+//     for (int i = 0; i < name.length(); i++) {
+//       char ch = name.charAt(i);  
+
+//       if(ch=='a' || ch=='A' || ch=='e' || ch=='E' || ch=='i' || ch=='I' || ch=='o' || ch=='O' || ch=='u' || ch=='U'){
+//         count++;
+//       }
+//     }
+//     System.out.println(count);
+// }
+
+//---------------------------------- Count consonants in a string ----------------------
+// public static void main(String[] args) {
+//     String str = "Nainsi";
+//     int count =0;
+//     for (int i = 0; i < str.length(); i++) {
+//        char ch = str.charAt(i) ;
+//        if(ch !='a' && ch !='A' && ch !='e' && ch !='E' && ch !='i' && ch !='I' && ch !='o' && ch !='O' && ch !='u' && ch !='U'){
+//             count++;
+//        }
+//     }
+//     System.out.println(count);
+// }
+
+
+//------------------------------reverse a string--------------------
+// public static void main(String[] args) {
+//     String str = "Nainsi";
+
+//     for (int i = str.length()-1; i >=0; i--) {
+//         System.out.print(str.charAt(i));
+//     }
+// }
+
+
+//----------------------------------------Convert string to uppercase without using method----------------------
+
+// public static void main(String[] args) {
+//     String name = "Rishabh";
+//     String result = "";
+//     for (int i = 0; i < name.length(); i++) {
+//       char ch = name.charAt(i);
+//       if(ch >= 'a' && ch <='z'){
+//         ch = (char)(ch - 32);
+//       } 
+//       result =result+ch;
+//     }
+//     System.out.println(result);
+// }
+
+//-------------------------------------Find frequency of a character-----------------------
+// public static void main(String[] args) {
+//     String str="abbaccc";
+//     char search = 'b';
+//     int count = 0;
+//     for (int i = 0; i < str.length(); i++) {
+//        char ch = str.charAt(i); 
+//        if(ch==search){
+//         count++;
+//        }
+//     }
+//     System.out.println(count);
+// }
+
+//------------------------------Remove all spaces from string-----------------------
+public static void main(String[] args) {
+    String str = " my name is Nains i  ";
+    String result="";
+    
+    for (int i = 0; i < str.length(); i++) {
+        char ch = str.charAt(i);
+        if(ch !=' '){ // sirf non-space character store honge --
+           result = result+ch;
+        }
     }
+    System.out.println(result);
+}
+}
