@@ -158,16 +158,56 @@ public class Strings {
 // }
 
 //------------------------------Remove all spaces from string-----------------------
-public static void main(String[] args) {
-    String str = " my name is Nains i  ";
-    String result="";
+// public static void main(String[] args) {
+//     String str = " my name is Nains i  ";
+//     String result="";
     
+//     for (int i = 0; i < str.length(); i++) {
+//         char ch = str.charAt(i);
+//         if(ch !=' '){ // sirf non-space character store honge --
+//            result = result+ch;
+//         }
+//     }
+//     System.out.println(result);
+// }
+
+
+//-------------------------------------------------Check if string contains only digits----------------------------
+
+// public static void main(String[] args) {
+//     String str = "123";
+//     boolean isdigit = true;
+//     for (int i = 0; i < str.length(); i++) {
+//        char ch = str.charAt(i);
+//        if(ch < '0' || ch > '9'){
+//             isdigit = false;
+//             break;
+//        } 
+//     }
+//     if(isdigit){
+//         System.out.println("String  contains only digits");
+//     }else{
+//         System.out.println("String not contains only digits"); 
+//     }
+// }
+
+
+//----------------------------------------------Count words in a sentence-------------------------
+
+public static void main(String[] args) {
+    String str="I love nainsi";
+    int count = 0;
+    boolean isWord = false;
+
     for (int i = 0; i < str.length(); i++) {
-        char ch = str.charAt(i);
-        if(ch !=' '){ // sirf non-space character store honge --
-           result = result+ch;
-        }
+       char ch = str.charAt(i);
+       if(ch !=' ' && isWord == false) {
+        count++;
+        isWord = true;
+       }else if(ch == ' '){
+        isWord = false;
+       }
     }
-    System.out.println(result);
+    System.out.println(count);
 }
 }
