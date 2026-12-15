@@ -5,17 +5,25 @@ import java.util.Collections;
 import java.util.Deque;
 import java.util.HashSet;
 import java.util.Iterator;
+import java.util.LinkedHashMap;
+import java.util.LinkedHashSet;
 import java.util.LinkedList;
 import java.util.List;
 import java.util.PriorityQueue;
 import java.util.Queue;
 import java.util.Stack;
+import java.util.TreeMap;
+import java.util.TreeSet;
 import java.util.Set;
+import java.util.Map;
+import java.util.HashMap;
+
 //---------------------Collection FrameWork List --------------------
 
 import java.util.ArrayList;
 
 public class CFrameWork {
+  
    public static void main(String[] args) {
      //List orr Collection -> interface
 
@@ -270,10 +278,185 @@ public class CFrameWork {
       System.out.println(st.containsAll(st1));
 
 
-       
+      // creating Set Using LinkedHashSet() --> it stor value sequencialy (jis order me values add hongi usi order me store hongi )
+      // time complexity --> 0(n)
+      Set<Integer> set1 = new LinkedHashSet<>();
+      set1.add(10);
+      set1.add(10);
+      set1.add(10);
+      set1.add(20);
+      set1.add(20);
+      set1.add(30);
+      set1.add(50);
+      set1.add(100);
+      set1.add(101);
+      System.out.println("Set1 " + set1);  // [10,20,30,50,100,101]
+
+
+      // TreeSet - > values order wise store karta h no matter o kis order me insert
+      //  ki ja rahi h , i inser first 40 after that 10,20,30 ThreeSet Print it in order like -- [10,20,30,40] .
+      // time complexity --> BST --> 0(logn)
+      Set<Integer> ts = new TreeSet<>();
+
+
+
+      //--------------------------- Map/ Comparale / Comparator--------------------------
+      // Map --> Collection of key-value pairs
+
+      Map<String, String> mapping = new HashMap<>();
+      mapping.put("in", "India");
+      mapping.put("us","united States");
+      mapping.put("en","England");
+      System.out.println("Mapping = " + mapping);
+      // method - 1 put(key,value)
+      Map<String,String> m = new HashMap<>();
+      m.put("br" , "Brazil");
+      System.out.println("Befor : "+ m);
+
+      // Method - 2 putAll()
+      m.putAll(mapping);
+      System.out.println("After "+ m );
+
+      // method-3 putIfAbsent(key,value)
+      m.putIfAbsent("uk", "united kingdom");
+      System.out.println(m);
+
+      // method - 4 get(key)
+      System.out.println(m.get("us"));
+
+      // method -5 getOrDefault(k,v)
+      System.out.println(m.getOrDefault("en", "None"));
+
+      // method -6 Containskey(key)
+      System.out.println(m.containsKey("en"));
+
+      // method - 7 containsValue()
+      System.out.println(m.containsValue("Brazil"));
+
+      // method - 8 remove()
+      m.remove("en");
+      System.out.println("after removing : " + m);
+
+      // method - 9 clear()
+      m.clear();
+      System.out.println("after clear : " + m);
+
+      // method - 10 size
+      System.out.println(m.size());
+
+      // method -11 replace(key, value)
+      m.put("in" , "india");
+      m.put("br","brazil");
+      m.put("en","england");
+      System.out.println(m);
+      m.replace("in", "indonesia");
+      System.out.println(m);
+
+      // method - 12 replace(key,oldValue,newValue)
+      m.replace("br", "brazil","Brazil");
+
+      // method - 13 keySet()
+      System.out.println(m.keySet());
+
+      // method - 14 values()
+      System.out.println(m.values());
+
+      // method - 15 entrySet() -> returns a set of all the key/value mapping present in map
+      System.out.println(m.entrySet());
+
+      // method -16 iterating over a map 
+      Map<Integer , String> map = new HashMap<>();
+      map.put(1,"one");
+      map.put(2,"two");
+      for(Map.Entry<Integer,String> entry : map.entrySet()){
+          System.out.println("key : " + entry.getKey()  + ", Vlaue :" + entry.getValue());
+
+      }
+
+
+      //----------------------------- Creating Map using LinkedHashMap() ---------------------------
+       Map<String, String> mapping1 = new LinkedHashMap<>();
+      mapping1.put("in", "India");
+      mapping1.put("us","united States");
+      mapping1.put("en","England");
+      System.out.println("Mapping = " + mapping);
+      // method - 1 put(key,value)
+      Map<String,String> m1 = new HashMap<>();
+      m1.put("br" , "Brazil");
+      System.out.println("Befor : "+ m1);
+
+      // Method - 2 putAll()
+      m1.putAll(mapping);
+      System.out.println("After "+ m1 );
+
+      // method-3 putIfAbsent(key,value)
+      m1.putIfAbsent("uk", "united kingdom");
+      System.out.println(m1);
+
+      // method - 4 get(key)
+      System.out.println(m1.get("us"));
+
+      // method -5 getOrDefault(k,v)
+      System.out.println(m1.getOrDefault("en", "None"));
+
+      // method -6 Containskey(key)
+      System.out.println(m1.containsKey("en"));
+
+      // method - 7 containsValue()
+      System.out.println(m1.containsValue("Brazil"));
+
+      // method - 8 remove()
+      m1.remove("en");
+      System.out.println("after removing : " + m1);
+
+      // method - 9 clear()
+      m1.clear();
+      System.out.println("after clear : " + m1);
+
+      // method - 10 size
+      System.out.println(m1.size());
+
+      // method -11 replace(key, value)
+      m1.put("in" , "india");
+      m1.put("br","brazil");
+      m1.put("en","england");
+      System.out.println(m1);
+      m1.replace("in", "indonesia");
+      System.out.println(m1);
+
+      // method - 12 replace(key,oldValue,newValue)
+      m1.replace("br", "brazil","Brazil");
+
+      // method - 13 keySet()
+      System.out.println(m1.keySet());
+
+      // method - 14 values()
+      System.out.println(m1.values());
+
+      // method - 15 entrySet() -> returns a set of all the key/value mapping present in map
+      System.out.println(m1.entrySet());
+
+      // method -16 iterating over a map 
+      Map<Integer , String> map1 = new HashMap<>();
+      map1.put(1,"one");
+      map1.put(2,"two");
+      for(Map.Entry<Integer,String> entry : map1.entrySet()){
+          System.out.println("key : " + entry.getKey()  + ", Vlaue :" + entry.getValue());
+
+      }
+
+      //---------------------------------- creating Map using TreeMap() -------------------------------
+       Map<String, String> tm = new TreeMap<>();
+       // all of Map Methods can be implement nothing will be change 
+
+
+
+      //------------------------ Camparable InterFace --------------------------
 
 
       
      
      } 
+     
 }
+
